@@ -1,0 +1,21 @@
+{
+  "name": "reading-research-fragmentation",
+  "version": "1.0.0",
+  "description": "Bibliometric analysis of citation insularity in reading research journals",
+  "type": "module",
+  "scripts": {
+    "step:fetch": "bun run src/01-fetch-articles.ts",
+    "step:backfill": "bun run src/backfill-abstracts.ts",
+    "step:network": "bun run src/02-build-network.ts",
+    "step:embed": "bun run src/03-embed.ts",
+    "step:analyze": "bun run src/04-analyze.ts",
+    "step:timeseries": "bun run src/05-timeseries.ts"
+  },
+  "dependencies": {
+    "openai": "^4.85.0",
+    "postgres": "^3.4.5"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}
